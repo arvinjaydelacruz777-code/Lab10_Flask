@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 2: To-Do List</title>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('calculator') }}">Exercise 1: Calculator</a> |
+        <a href="{{ url_for('todo') }}">Exercise 2: To-Do List</a> |
+        <a href="{{ url_for('notes_app') }}">Exercise 3: Notes</a>
+    </nav>
+    <hr>
+    <h2>Exercise 2: To-Do List ({{ student_name }} - {{ student_id }})</h2>
+    <form method="POST">
+        <input type="text" name="task" placeholder="Enter a new task" required>
+        <button type="submit">Add Task</button>
+    </form>
+    <ul>
+        {% for t in tasks %}
+            <li>{{ t }} <a href="{{ url_for('delete_task', index=loop.index0) }}">[Delete]</a></li>
+        {% else %}
+            <li>No tasks yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

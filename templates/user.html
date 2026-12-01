@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}User Profile{% endblock %}
+{% block content %}
+    <h1>Hello, {{ username }}!</h1>
+    <p>Dynamic route rendered by Flask for <strong>{{ student_name }} ({{ student_id }})</strong>.</p>
+{% endblock %}

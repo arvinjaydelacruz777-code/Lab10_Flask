@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Form Greeting{% endblock %}
+{% block content %}
+    <h1>Send a Greeting</h1>
+    <form method="POST">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="3" required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if submitted_name %}
+        <hr>
+        <h3>Submitted Response:</h3>
+        <p><strong>From:</strong> {{ submitted_name }}</p>
+        <p><strong>Message:</strong> {{ message }}</p>
+    {% endif %}
+{% endblock %}

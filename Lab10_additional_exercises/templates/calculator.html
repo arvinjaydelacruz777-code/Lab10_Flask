@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 1: Calculator</title>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('calculator') }}">Exercise 1: Calculator</a> |
+        <a href="{{ url_for('todo') }}">Exercise 2: To-Do List</a> |
+        <a href="{{ url_for('notes_app') }}">Exercise 3: Notes</a>
+    </nav>
+    <hr>
+    <h2>Exercise 1: Web Calculator ({{ student_name }} - {{ student_id }})</h2>
+    <form method="POST">
+        <input type="number" step="any" name="num1" placeholder="First Number" required>
+        <select name="operation">
+            <option value="add">+</option>
+            <option value="sub">-</option>
+            <option value="mul">*</option>
+            <option value="div">/</option>
+        </select>
+        <input type="number" step="any" name="num2" placeholder="Second Number" required>
+        <button type="submit">Calculate</button>
+    </form>
+    {% if error %}
+        <p style="color: red;"><strong>Error:</strong> {{ error }}</p>
+    {% elif result is not none %}
+        <p><strong>Result:</strong> {{ result }}</p>
+    {% endif %}
+</body>
+</html>

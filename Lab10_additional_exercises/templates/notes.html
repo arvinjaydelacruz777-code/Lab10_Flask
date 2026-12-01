@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 3: Notes App</title>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('calculator') }}">Exercise 1: Calculator</a> |
+        <a href="{{ url_for('todo') }}">Exercise 2: To-Do List</a> |
+        <a href="{{ url_for('notes_app') }}">Exercise 3: Notes</a>
+    </nav>
+    <hr>
+    <h2>Exercise 3: Personal Notes ({{ student_name }} - {{ student_id }})</h2>
+    <form method="POST">
+        <input type="text" name="title" placeholder="Note Title" required><br><br>
+        <textarea name="content" rows="4" cols="40" placeholder="Write your note here..." required></textarea><br><br>
+        <button type="submit">Save Note</button>
+    </form>
+    <hr>
+    {% for n in notes %}
+        <div>
+            <h4>{{ n.title }}</h4>
+            <p>{{ n.content }}</p>
+        </div>
+        <hr>
+    {% else %}
+        <p>No notes saved yet.</p>
+    {% endfor %}
+</body>
+</html>
